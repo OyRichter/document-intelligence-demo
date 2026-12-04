@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文献智能化处理 Demo</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">文</div>
+        <div>
+          <h1>文献智能化处理</h1>
+          <p>Document Intelligence Demo</p>
+        </div>
+      </div>
+      <div class="topmeta">
+        <span id="modeBadge" class="badge">检测中</span>
+        <span class="meta">{{ docs|length }} 篇文献 · {{ total_chunks }} 个片段</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel docs-panel">
+        <div class="panel-head">
+          <h2>文献库</h2>
+          <span class="hint">点击查看全文</span>
+        </div>
+        <div id="docList" class="doc-list"></div>
+        <div class="panel-foot">示例数据均为虚构，仅用于演示</div>
+      </aside>
+
+      <section class="panel chat-panel">
+        <div class="panel-head">
+          <h2>智能问答</h2>
+          <span id="answerMode" class="hint">检索增强 · 带引用</span>
+        </div>
+        <div id="messages" class="messages">
+          <div class="message assistant">
+            <div class="bubble">你好，我是文献智能化处理助手。可以问我关于临江工业遗产档案、老厂区更新、数字化工作或口述史的问题。</div>
+          </div>
+        </div>
+        <div id="suggestions" class="suggestions">
+          <button type="button">老厂区是哪一年停产的？</button>
+          <button type="button">数字化项目做了哪些工作？</button>
+          <button type="button">二期工程包含什么？</button>
+          <button type="button">周建国捐赠了哪些东西？</button>
+        </div>
+        <form id="askForm" class="ask-form">
+          <textarea id="question" rows="1" placeholder="输入问题，Enter 发送，Shift+Enter 换行"></textarea>
+          <button type="submit" id="sendBtn">发送</button>
+        </form>
+      </section>
+
+      <aside class="panel insight-panel">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="timeline" role="tab">时间轴</button>
+          <button class="tab" data-tab="citations" role="tab">引用</button>
+          <button class="tab" data-tab="entities" role="tab">实体</button>
+        </div>
+        <div id="tab-timeline" class="tab-body active">
+          <div id="timeline" class="timeline"></div>
+        </div>
+        <div id="tab-citations" class="tab-body">
+          <div id="citations" class="citations">
+            <p class="empty">提问后这里会显示引用来源。</p>
+          </div>
+        </div>
+        <div id="tab-entities" class="tab-body">
+          <div id="entities" class="entities"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="docModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle"></h3>
+        <button id="modalClose" type="button" aria-label="关闭">×</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    window.APP_CONFIG = {
+      llmEnabled: {{ 'true' if llm_enabled else 'false' }},
+      docs: {{ docs|length }},
+      chunks: {{ total_chunks }}
+    };
+  </script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
