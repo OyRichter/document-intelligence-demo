@@ -366,6 +366,23 @@ button { cursor: pointer; }
 
 .timeline { position: relative; padding-left: 18px; }
 
+.timelinejs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #d4e2d4;
+}
+
+.timelinejs-link:hover { background: #dce9dc; }
+
 .timeline::before {
   content: "";
   position: absolute;
