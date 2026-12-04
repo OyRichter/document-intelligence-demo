@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文献时间轴 · TimelineJS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/timeline/css/timeline.css') }}">
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #f2ede2;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      color: #20261f;
+    }
+    .tl-topbar {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 20px;
+      background: #fffdf7;
+      border-bottom: 1px solid #e3dccd;
+      box-sizing: border-box;
+    }
+    .tl-topbar a {
+      color: #3f6b52;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .tl-topbar a:hover { text-decoration: underline; }
+    .tl-topbar h1 {
+      margin: 0;
+      font-family: "Songti SC", "Noto Serif SC", serif;
+      font-size: 18px;
+      letter-spacing: 0.06em;
+    }
+    .tl-topbar span { color: #8a8f82; font-size: 12px; }
+    #timeline-embed {
+      width: 100%;
+      height: calc(100vh - 58px);
+      background: #f2ede2;
+    }
+    #tl-fallback {
+      display: none;
+      max-width: 640px;
+      margin: 60px auto;
+      padding: 22px 24px;
+      background: #fffdf7;
+      border: 1px solid #e3dccd;
+      border-radius: 14px;
+      line-height: 1.8;
+      color: #5d5a4f;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="tl-topbar">
+    <a href="/">← 返回文献 Demo</a>
+    <h1>文献时间轴</h1>
+    <span>{{ count }} 个事件 · TimelineJS 3</span>
+  </div>
+  <div id="timeline-embed"></div>
+  <div id="tl-fallback">
+    TimelineJS 没有正常加载。可以返回 <a href="/">文献 Demo</a> 使用内置时间轴。
+  </div>
+
+  <script src="{{ url_for('static', filename='vendor/timeline/js/timeline.js') }}"></script>
+  <script>
+    (function () {
+      var data = {{ data|tojson }};
+      try {
+        if (typeof TL === "undefined") throw new Error("TimelineJS not loaded");
+        new TL.Timeline("timeline-embed", data, {
+          hash_bookmark: true,
+          default_bg_color: "#f2ede2",
+          timenav_height: 180,
+          scale: "human"
+        });
+      } catch (err) {
+        document.getElementById("timeline-embed").style.display = "none";
+        document.getElementById("tl-fallback").style.display = "block";
+        console.error(err);
+      }
+    })();
+  </script>
+</body>
+</html>
