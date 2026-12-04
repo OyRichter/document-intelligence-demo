@@ -122,6 +122,39 @@ def timeline():
     return jsonify({"events": extract.extract_timeline(DOCS)})
 
 
+def timelinejs_data():
+    events = extract.extract_timeline(DOCS)
+    tl_events = []
+    for i, e in enumerate(events):
+        tl_events.append({
+            "unique_id": f'{e["doc"]}-{e["year"]}-{i}',
+            "start_date": {"year": e["year"]},
+            "text": {"headline": f'{e["year"]} 年', "text": e["event"]},
+            "group": e["doc"],
+        })
+    return {
+        "title": {
+            "text": {
+                "headline": "临江工业遗产时间轴",
+                "text": "文献智能化处理 Demo · TimelineJS 视图",
+            }
+        },
+        "events": tl_events,
+        "scale": "human",
+    }
+
+
+@app.route("/timelinejs")
+def timelinejs_view():
+    data = timelinejs_data()
+    return render_template("timelinejs.html", data=data, count=len(data["events"]))
+
+
+@app.route("/api/timelinejs")
+def timelinejs_api():
+    return jsonify(timelinejs_data())
+
+
 @app.route("/api/entities")
 def entities():
     return jsonify(extract.extract_entities(DOCS))
